@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligence and the world model · Nikhil Marudai</title>
+<link rel="canonical" href="https://nikhilmarudai.github.io/portfolio/writing/intelligence-and-the-world-model.html">
+<meta name="description" content="Raw thoughts, timestamped. What intelligence is, what a personal world model is, why they are not the same thing, and what that says about language models.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nikhilmarudai.github.io/portfolio/writing/intelligence-and-the-world-model.html">
+<meta property="og:title" content="Intelligence and the world model">
+<meta property="og:description" content="Raw thoughts, timestamped. What intelligence is, what a personal world model is, why they are not the same thing, and what that says about language models.">
+<style>
+  :root{
+    --bg:#fbfaf8; --panel:#fff; --line:#e6e3dd; --ink:#1b1a17; --muted:#6d6a62;
+    --faint:#9a968c; --accent:#8a3d2c;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#141311;--panel:#1c1b18;--line:#2f2d29;--ink:#eceae4;--muted:#9c988e;
+      --faint:#6f6c64;--accent:#d1795f;}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:34px 22px 80px}
+  .back{font-family:var(--mono);font-size:12.5px;color:var(--accent);text-decoration:none}
+  .back:hover{text-decoration:underline}
+  header{margin-top:28px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--faint)}
+  h1{font-size:30px;font-weight:700;letter-spacing:-.5px;line-height:1.15;margin-top:8px}
+  .range{font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:10px}
+  .intro{margin-top:26px;max-width:68ch;color:var(--muted);font-size:15.5px;line-height:1.7}
+  .intro p+p{margin-top:12px}
+  .entries{margin-top:44px;position:relative}
+  .entry{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 40px;padding:28px 0 34px;
+    border-top:1px solid var(--line)}
+  .entry:first-child{border-top:0}
+  .stamp{position:sticky;top:18px;align-self:start;font-family:var(--mono);font-size:12px;line-height:1.6}
+  .stamp time{display:block;color:var(--ink);font-weight:600}
+  .stamp .src{display:block;color:var(--faint)}
+  .body h2{font-size:17px;font-weight:700;letter-spacing:-.2px;margin-bottom:14px}
+  .body blockquote{max-width:66ch;font-size:16px;line-height:1.8;color:var(--ink);
+    padding-left:16px;border-left:2px solid var(--line)}
+  .body blockquote+blockquote{margin-top:16px}
+  .body .ctx{max-width:66ch;font-size:13.5px;color:var(--muted);font-style:italic;margin:0 0 14px}
+  .body blockquote+.ctx{margin-top:16px}
+  .thoughts{margin-top:44px;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .thoughts h2{font-size:17px;font-weight:700;letter-spacing:-.2px;margin-bottom:8px}
+  .thoughts-lead{max-width:66ch;font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+  .thoughts-alt{font-size:12.5px;color:var(--muted);margin-top:14px}
+  .thoughts-alt a{color:var(--accent);text-decoration:none}
+  .contact-cta{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:13px;
+    padding:9px 16px;border-radius:8px;border:0;cursor:pointer;background:var(--accent);color:#fff}
+  .contact-cta[disabled]{opacity:.6;cursor:default}
+  .msg-form{display:flex;flex-direction:column;gap:10px}
+  .msg-label{font-family:var(--mono);font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:var(--faint)}
+  .msg-form textarea,.msg-form input{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);
+    border:1px solid var(--line);border-radius:8px;padding:10px 12px;outline:none;transition:border-color .15s}
+  .msg-form textarea{resize:vertical;min-height:96px;line-height:1.55}
+  .msg-form textarea:focus,.msg-form input:focus{border-color:var(--accent)}
+  .msg-form ::placeholder{color:var(--faint)}
+  .msg-row{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+  @media(max-width:640px){ .msg-row{grid-template-columns:1fr} }
+  .msg-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .msg-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:2px}
+  .msg-status{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;color:var(--faint)}
+  footer a{color:var(--accent);text-decoration:none}
+  @media(max-width:640px){
+    .entry{grid-template-columns:1fr;gap:10px;padding:22px 0 28px}
+    .stamp{position:static;display:flex;gap:10px}
+    .stamp time,.stamp .src{display:inline}
+    h1{font-size:25px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Nikhil Marudai</a>
+  <header>
+    <div class="kicker">Raw writing · timestamped</div>
+    <h1>Intelligence and the world model</h1>
+    <div class="range">2026-06-06 to 2026-09-24 · unfinished on purpose</div>
+    <div class="intro"><p>These are raw thoughts, in the order I had them, pulled from my notes and dictations with the
+dates they were recorded. Transcripts are lightly cleaned for transcription errors and nothing is
+rephrased. The argument is not finished. The point of putting it up this way is to build on it in
+the open rather than wait until it is tidy.</p><p>Where it is heading: intelligence is the speed at which you process, the world model is the part of
+what you have processed that survived contact with reality, and a language model has the first
+without the second.</p></div>
+  </header>
+  <div class="entries"><section class="entry"><div class="stamp"><time datetime="2026-06-06">Jun 6, 2026</time><span class="src">Apple Note</span></div><div class="body"><h2>Capabilities of AI</h2><blockquote>Although it may be unclear if LLMs and the current methodology of training them using text is conducive to creating an ASI/AGI system, a point of certainty that these recent developments have taught us is that it is truly possible to capture intelligence, a series of systems and principles that allow us to take in an endless stream of information, old or brand new, process it and use that information in the context of existing principles and knowledge to serve us in whichever manner.</blockquote><blockquote>What we as humans see as intelligence and are capable of is not some magical extraordinary capability but a system composed of strict, programmable, although extremely complex, principles that can be emulated and applied to create artificial systems that operate in the same fundamental methodologies.</blockquote><blockquote>Currently these LLMs must learn the nature of the world and understand the principles that govern reality completely through text. And in a way I would argue they likely do have a solid grasp of reality. However this reality is fragile and susceptible to corruption because all it knows and sees is text. The more of a text it sees, the stronger that connection. Training on incoherent poor text like Reddit posts and Instagram comments can lead to corruption and confusion of the principles it can understand, for it does not have an external source to ground its reality in beyond text like we as humans have.</blockquote><blockquote>We as humans base and train off first, utmost, with highest weight, our reality, our experiences, what we see. Books and text are only second or third. There's a reason why reading endless books on how to make money or build cars doesn't automatically allow you to build cars. Doing it, experiencing, is the best teacher. The nuances captured are fundamentally different than just knowing how. However AI does not have this grounding of reality. It sees the world through text, it reasons through text. To it, there's no real gauge of reality, an utmost highest tier of truth like we humans have through our experiences.</blockquote><blockquote>AI needs to have a grounding of reality in its internal weights. What it means to be human, what it means to live.</blockquote></div></section><section class="entry"><div class="stamp"><time datetime="2026-06-13">Jun 13, 2026</time><span class="src">Conversation</span></div><div class="body"><h2>Brain and AI similarities</h2><blockquote>Information storage is not perfect in humans, and it's not perfect in AI, and it's even worse in AI because it doesn't have the experiences. It doesn't live across time.</blockquote></div></section><section class="entry"><div class="stamp"><time datetime="2026-07-10">Jul 10, 2026</time><span class="src">Dictation</span></div><div class="body"><h2>Can a frontier model solve frontier problems</h2><p class="ctx">Context: thinking out loud about whether a frontier model could take a genuinely open scientific problem end to end on its own.</p><blockquote>I don't think we're there yet. Frontier models are able to solve existing problems, that have been solved pretty well, really well, end to end. But solving frontier problems end to end requires collecting new data from the real world and assessing it. It's not that I don't think it's solvable, but this becomes a harness issue. I think these models could be almost there for that level of creativity, in the pattern matching and theoretical output. The fundamental problem becomes what are your guiding harness principles that let you solve the problem.</blockquote><blockquote>You're trying to encode intelligence, which is so multifactorial, within a trillion parameters, and their degrees of freedom are probably less than the brain. Human brain complexity is enormous, and we have entire evolution also at play, and information stored in ways we can't even imagine.</blockquote></div></section><section class="entry"><div class="stamp"><time datetime="2026-07-11">Jul 11, 2026</time><span class="src">Dictation</span></div><div class="body"><h2>What is learning?</h2><blockquote>I think learning is being able to identify a pattern and then being able to adapt your behavior or actions based off that pattern. You can notice patterns, but if nothing changes based off that pattern, you haven't learned anything.</blockquote><blockquote>Sometimes you have people that are very high IQ, notice patterns, but because they don't act on it they tend to end up not being successful. To be able to act on these noticed patterns you need to be given opportunities.</blockquote><blockquote>As you start noticing patterns you're able to notice more patterns if you are exposed to more things. Exposure is very important for noticing patterns. And once you start noticing patterns and learning more, it compounds, because you start being able to see more patterns on top of more patterns. I think idea generation, once you break this sort of barrier, becomes countless. You notice patterns in everything, ideas and connections and interconnectedness.</blockquote></div></section><section class="entry"><div class="stamp"><time datetime="2026-08-14">Aug 14, 2026</time><span class="src">Posted on X</span></div><div class="body"><h2>Simulation as a training environment</h2><p class="ctx">Context: the part of a public post that belongs to this thread. The rest of that post is about simulation theory and stands on its own.</p><blockquote>The knock on LLMs is that they don't have skin in the game. They learn the world through text and have nothing to check it against. Reading every book ever written on building cars doesn't let you build a car.</blockquote></div></section><section class="entry"><div class="stamp"><time datetime="2026-09-24">Sep 24, 2026</time><span class="src">Dictation</span></div><div class="body"><h2>Intelligence versus the world model</h2><blockquote>The main idea here is that intelligence is the raw processing power somebody has. It's how quickly somebody can notice patterns. You can imagine this as how quickly you can find other options, patterns, and the options you can take and choose certain things. However, that is only part of the picture.</blockquote><blockquote>The next thing that comes in is your world model. After you have noticed certain patterns, or you are always noticing patterns, your world model is actual verifiable information that you have learned through reading the world. Information that is intuitive to you, essentially, is what I consider your world model. This is the world you've built and the schemas you've constructed. This is not purely built just by making observations. You need to verify your observations by acting on the world and reading it thoroughly.</blockquote><blockquote>I would compare this to an LLM's corpus, its training data. Its intelligence is how quickly it's able to build on top of this and notice patterns within its training corpus, what its knowledge set is built on. This is maybe your crystallized intelligence, and this world model allows you to notice more patterns because you have a decent enough model already there that you can attach new ideas to.</blockquote><blockquote>As it grows, you grow. You notice patterns faster, and the growth of this is dependent on your intelligence, and it's dependent on you actually taking action in digesting that knowledge.</blockquote><blockquote>How can certain people navigate the world blank? They understand everything, and everything they do just sort of works. It's when you've built up enough of a basal understanding of all these different fundamental processes, the psychology of humans, the nature of biology, physics, a deep, in-depth understanding of the world. A world model in multiple areas.</blockquote><blockquote>Being able to understand one field well lets you translate to another field. You can understand how to get good at sports and become more athletic, and start a new business, and so on. Each one you do and figure out translates to another, and the translation happens as you notice you can translate and you actually start doing the work.</blockquote></div></section><section class="entry"><div class="stamp"><time datetime="2026-09-24">Sep 24, 2026</time><span class="src">Dictation</span></div><div class="body"><h2>Language as the training substrate</h2><blockquote>I think language was the best thing to train AI out of, because it's so condensed. If anything would allow humans to become intelligent, it was language, and we do that. Although language is not perfect, it needs real-world grounding, and that's when the model can start sensing the world and getting real-world feedback. It can push it even further.</blockquote><blockquote>Language is probably the fastest way for it to learn basically everything, the crystallized knowledge structure, because that's what it was designed to do, even in humans. Pretraining is like forming the neurons, the circuitry allowing for intelligence, and that was done using language. That's how our brain is done. Not only are the neurons making our brain. Language, which probably shaped how our circuitry works, is also what is used to create the circuitry of our LLMs, causing even more parallels. That is very interesting.</blockquote></div></section></div>
+  <section class="thoughts">
+    <h2>Share your thoughts</h2>
+    <p class="thoughts-lead">Disagree, add to it, or tell me where it falls apart. This goes straight to me, not to a public thread. Leave a contact if you want a reply, or leave it blank and stay anonymous.</p>
+    <form class="msg-form" id="thoughts-form" data-page="writing/intelligence-and-the-world-model">
+      <label class="msg-label" for="tf-message">Your thoughts</label>
+      <textarea id="tf-message" name="message" rows="5" required placeholder="What did this make you think?"></textarea>
+      <div class="msg-row">
+        <input name="name" placeholder="Name (optional)" autocomplete="name">
+        <input name="contact" placeholder="Email or handle, if you want a reply (optional)" autocomplete="email">
+      </div>
+      <input name="website" class="msg-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="msg-actions">
+        <button type="submit" class="contact-cta"><span>Send</span><span class="ext">→</span></button>
+        <span class="msg-status" aria-live="polite"></span>
+      </div>
+    </form>
+    <p class="thoughts-alt">Or email me: <a href="mailto:nikhilmarudai00@gmail.com">nikhilmarudai00@gmail.com</a></p>
+  </section>
+  <footer>Verbatim from my notes and dictations, lightly cleaned for transcription errors. <a href="../">Back to the rest</a>.</footer>
+</div>
+<script>
+
+function wireMessageForm(form, endpoint, email, {emailFallback = true} = {}){
+  if(!form) return;
+  const status = form.querySelector(".msg-status");
+  const btn = form.querySelector("button[type=submit]");
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const f = new FormData(form);
+    const data = {page: form.dataset.page || "front page", message: (f.get("message")||"").trim(),
+      name: (f.get("name")||"").trim(), contact: (f.get("contact")||"").trim(),
+      occupation: (f.get("occupation")||"").trim(), website: f.get("website")||""};
+    if(!data.message) return;
+    if(!endpoint){
+      if(!emailFallback){
+        status.textContent = "Direct messaging is unavailable. You can email me below.";
+        return;
+      }
+      const body = data.message + "\n\n" + (data.name ? "from: " + data.name + "\n" : "") + (data.contact ? "contact: " + data.contact + "\n" : "");
+      location.href = "mailto:" + email + "?subject=" + encodeURIComponent("[" + data.page + "]") + "&body=" + encodeURIComponent(body);
+      status.textContent = "Opened an email draft with your message.";
+      return;
+    }
+    btn.disabled = true; status.textContent = "Sending…";
+    try{
+      await fetch(endpoint, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(data)});
+      form.querySelectorAll("textarea,input").forEach(el => { if(el.name !== "website") el.value = ""; });
+      status.textContent = "Message submitted. Thank you.";
+    }catch(e){
+      status.textContent = "That didn't go through. Email me instead: " + email;
+    }finally{ btn.disabled = false; }
+  });
+}
+
+wireMessageForm(document.getElementById("thoughts-form"), "https://script.google.com/macros/s/AKfycbypvbWj4UHoHy_r7NkRttiAfB0x0LlFEKF1UHOexOsMEIxG09SlYIImJAYlO2wvQoi3sw/exec", "nikhilmarudai00@gmail.com");
+</script>
+</body>
+</html>
